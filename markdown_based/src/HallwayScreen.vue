@@ -10,9 +10,6 @@ defineEmits<{ office: []; title: [] }>();
       <div class="hallway-artboard">
         <img class="hallway-art" :src="hallwayWithPortraits"
           alt="A warmly lit university hallway with portraits beside three office doors" draggable="false">
-        <span class="hallway-name noether-name">Emmy Noether</span>
-        <span class="hallway-name grothendieck-name">Alexander Grothendieck</span>
-        <span class="hallway-name hironaka-name">Heisuke Hironaka</span>
         <button class="noether-door-hitbox" type="button" aria-label="Enter Emmy Noether’s office"
           @click="$emit('office')"></button>
       </div>

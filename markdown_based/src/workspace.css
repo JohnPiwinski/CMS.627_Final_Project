@@ -74,10 +74,6 @@ body:has(> :is(.title-screen, .hallway-screen)) { overflow: hidden; }
 .hallway-heading > div > span { color: #dec994; font-size: .65rem; letter-spacing: .18em; }
 .hallway-heading h1 { margin: .1rem 0 0; font: clamp(1.3rem, 2.8vw, 2.2rem)/1.1 Georgia, serif; }
 .hallway-back { grid-column: 1; grid-row: 1; justify-self: start; pointer-events: auto; padding: .55rem .8rem; border: 1px solid #d3bd8c; border-radius: .35rem; color: #fff4dc; background: #17231ddd; font: inherit; cursor: pointer; }
-.hallway-name { position: absolute; z-index: 2; top: 54%; transform: translateX(-50%); padding: .32rem .55rem; border: 1px solid #d8c08b; border-radius: .2rem; color: #f8edcf; background: #23352be8; box-shadow: 0 2px 8px #0006; font: 600 clamp(.55rem, .95vw, .9rem)/1.2 Georgia, serif; text-align: center; white-space: nowrap; }
-.noether-name { left: 37.2%; }
-.grothendieck-name { left: 64.3%; }
-.hironaka-name { left: 91.6%; }
 .noether-door-hitbox { position: absolute; z-index: 2; left: 15.5%; top: 24%; width: 15.5%; height: 54%; border: 2.5px solid transparent; background: transparent; cursor: pointer; }
 .noether-door-hitbox:hover, .noether-door-hitbox:focus-visible { border-color: #fff; background: #f7e7bd13; }
 .noether-door-hitbox:focus-visible { outline: 2px solid #20372d; outline-offset: 2px; box-shadow: 0 0 0 4px #fff; }
@@ -128,7 +124,7 @@ body:has(> :is(.title-screen, .hallway-screen)) { overflow: hidden; }
   .hallway-heading > div > span { font-size: .5rem; }
   .hallway-heading h1 { font-size: 1.2rem; }
   .hallway-back { padding: .4rem .55rem; font-size: .8rem; }
-  .hallway-name, .hallway-hint { display: none; }
+  .hallway-hint { display: none; }
   .hallway-mobile-list { position: absolute; z-index: 3; left: 4vw; right: 4vw; bottom: max(1rem, env(safe-area-inset-bottom)); display: grid; gap: .4rem; padding: .55rem; border: 1px solid #887552; border-radius: .5rem; background: #17231deF; box-shadow: 0 6px 24px #0007; }
   .hallway-mobile-list button, .hallway-mobile-list > div { display: flex; justify-content: space-between; align-items: center; gap: .5rem; min-height: 2.6rem; padding: .35rem .65rem; border: 1px solid #726747; border-radius: .25rem; color: #f8efdc; background: #293b31; font: inherit; text-align: left; }
   .hallway-mobile-list button { cursor: pointer; }
