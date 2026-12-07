@@ -21,11 +21,12 @@ DEFAULT_OUTPUT = APP_ROOT / "public" / "menu" / "hallway-with-portraits.webp"
 
 # Insets inside the gold frames in hallway-background.png, in its 1672 x 941
 # reference coordinate system. The frame edges stay visible around each image.
+# These placements match Rachel's Hall of Proofs background.
 REFERENCE_SIZE = (1672, 941)
 PLACEMENTS = (
-    ("portraits/emmy-noether.png", (558, 296, 127, 195)),
-    ("portraits/alexander-grothendieck.png", (1012, 296, 127, 195)),
-    ("portraits/heisuke-hironaka.png", (1468, 296, 127, 195)),
+    ("portraits/emmy-noether.png", (558, 354, 127, 230)),
+    ("portraits/alexander-grothendieck.png", (1012, 354, 127, 230)),
+    ("portraits/heisuke-hironaka.png", (1468, 354, 127, 230)),
 )
 
 
@@ -41,15 +42,19 @@ def composite(source_root: Path, output_path: Path) -> None:
     for relative_path, (x, y, width, height) in PLACEMENTS:
         portrait_path = source_root / relative_path
         with Image.open(portrait_path) as source:
-            portrait = ImageOps.fit(
+            portrait = ImageOps.contain(
                 source.convert("RGB"),
                 (round(width * scale_x), round(height * scale_y)),
                 method=Image.Resampling.LANCZOS,
-                centering=(0.5, 0.38),
             )
 
         position = (round(x * scale_x), round(y * scale_y))
-        canvas.paste(portrait, position)
+        box_width, box_height = round(width * scale_x), round(height * scale_y)
+        centered_position = (
+            position[0] + (box_width - portrait.width) // 2,
+            position[1] + (box_height - portrait.height) // 2,
+        )
+        canvas.paste(portrait, centered_position)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(output_path, format="WEBP", quality=91, method=6)
