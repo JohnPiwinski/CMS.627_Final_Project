@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { iaaaLogo, libraryTitleBackground } from './menu-art';
+import { hallwayTitleBackground, iaaaLogo } from './menu-art';
 
 defineEmits<{ play: [] }>();
 </script>
@@ -7,7 +7,7 @@ defineEmits<{ play: [] }>();
 <template>
   <Teleport to="body">
     <main class="title-screen">
-      <img class="title-screen-art" :src="libraryTitleBackground" alt="" draggable="false">
+      <img class="title-screen-art" :src="hallwayTitleBackground" alt="" draggable="false">
       <div class="title-screen-wash">
         <div class="title-card">
           <img class="title-logo" :src="iaaaLogo" alt="IAAA" draggable="false">

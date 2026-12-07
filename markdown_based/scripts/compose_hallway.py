@@ -18,6 +18,7 @@ from PIL import Image, ImageOps
 APP_ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = APP_ROOT / "assets" / "menu-source"
 DEFAULT_OUTPUT = APP_ROOT / "public" / "menu" / "hallway-with-portraits.webp"
+TITLE_OUTPUT = APP_ROOT / "public" / "menu" / "hallway-title.webp"
 
 # Insets inside the gold frames in hallway-background.png, in its 1672 x 941
 # reference coordinate system. The frame edges stay visible around each image.
@@ -33,7 +34,8 @@ PLACEMENTS = (
 def composite(source_root: Path, output_path: Path) -> None:
     background_path = source_root / "hallway-background.png"
     with Image.open(background_path) as source:
-        canvas = source.convert("RGB")
+        background = source.convert("RGB")
+    canvas = background.copy()
 
     ref_width, ref_height = REFERENCE_SIZE
     scale_x = canvas.width / ref_width
@@ -58,9 +60,11 @@ def composite(source_root: Path, output_path: Path) -> None:
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(output_path, format="WEBP", quality=91, method=6)
+    background.save(TITLE_OUTPUT, format="WEBP", quality=91, method=6)
     copy2(source_root / "library-title.png", output_path.parent / "library-title.png")
     copy2(source_root / "iaaa-logo.png", output_path.parent / "iaaa-logo.png")
     print(f"Wrote {output_path} ({canvas.width} x {canvas.height})")
+    print(f"Wrote {TITLE_OUTPUT} ({background.width} x {background.height})")
     print(f"Copied title background and IAAA mark to {output_path.parent}")
 
 
