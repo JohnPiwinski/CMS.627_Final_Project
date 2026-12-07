@@ -24,9 +24,9 @@ DEFAULT_OUTPUT = APP_ROOT / "public" / "menu" / "hallway-with-portraits.webp"
 # These placements match Rachel's Hall of Proofs background.
 REFERENCE_SIZE = (1672, 941)
 PLACEMENTS = (
-    ("portraits/emmy-noether.png", (558, 354, 127, 230)),
-    ("portraits/alexander-grothendieck.png", (1012, 354, 127, 230)),
-    ("portraits/heisuke-hironaka.png", (1468, 354, 127, 230)),
+    ("portraits/emmy-noether.png", (545, 354, 127, 230)),
+    ("portraits/alexander-grothendieck.png", (1005, 354, 127, 230)),
+    ("portraits/heisuke-hironaka.png", (1473, 354, 127, 230)),
 )
 
 
